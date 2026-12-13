@@ -26,7 +26,9 @@
     <form>
       <p>
         <label for="due-time">截止时间</label>
-        <input type="time" id="due-time" name="dueTime">
+        <input type="time" id="due-time" name="dueTime" required>
+        <button type="submit">确定</button>
+        <output for="due-time" id="confirmation"></output>
       </p>
     </form>
     <details open>
@@ -45,5 +47,18 @@
       <p>列表中带星号的那一行就是当前分支。</p>
     </details>
   </main>
+  <script>
+    const dueTime = document.getElementById('due-time');
+    const confirmation = document.getElementById('confirmation');
+
+    dueTime.form.addEventListener('submit', event => {
+      event.preventDefault();
+      confirmation.value = `已确认 ${dueTime.value}`;
+    });
+
+    dueTime.addEventListener('input', () => {
+      confirmation.value = '';
+    });
+  </script>
 </body>
 </html>
